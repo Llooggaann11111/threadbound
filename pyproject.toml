@@ -1,0 +1,12 @@
+[project]
+name = "threadbound"
+version = "0.2.0"
+description = "A clean-room solo text RPG engine and app."
+requires-python = ">=3.11"
+readme = "README.md"
+
+[project.scripts]
+threadbound = "threadbound_app.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

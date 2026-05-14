@@ -1,0 +1,169 @@
+{
+  "name": "Threadbound",
+  "tagline": "A solo RPG about vows, memory, and roads that refuse to stay put.",
+  "starting_scene": "crossroads",
+  "finale_truths": ["mercy", "power", "freedom"],
+  "origins": {
+    "1": {
+      "name": "Lantern Knight",
+      "stat": "courage",
+      "item": "oath-worn lantern",
+      "hook": "You remember every promise you failed to keep."
+    },
+    "2": {
+      "name": "Ink Seer",
+      "stat": "wit",
+      "item": "blackglass quill",
+      "hook": "Your dreams sometimes arrive with footnotes."
+    },
+    "3": {
+      "name": "Gate Runner",
+      "stat": "grace",
+      "item": "silver transit token",
+      "hook": "You know which alleys should not exist after midnight."
+    },
+    "4": {
+      "name": "Hearth Witch",
+      "stat": "focus",
+      "item": "salt-charmed pouch",
+      "hook": "Small fires lean toward you as if listening."
+    }
+  },
+  "scenes": {
+    "crossroads": {
+      "title": "The Bellwether Crossroads",
+      "description": "Four roads meet beneath a leaning iron bell. Every time the wind moves, the bell swings without making a sound. A torn map is pinned to the post with a bone needle.",
+      "exits": ["market", "wildwood", "ruins", "river"],
+      "danger": 1,
+      "tags": ["roads", "omen", "bell"]
+    },
+    "market": {
+      "title": "Brindlehook Market",
+      "description": "Lantern stalls crowd the street. Merchants sell storm-glass, old keys, and little paper charms that twitch when lies are told nearby.",
+      "exits": ["crossroads", "library", "river"],
+      "danger": 1,
+      "tags": ["trade", "keys", "rumors"]
+    },
+    "library": {
+      "title": "The Understack Library",
+      "description": "Books descend into the earth on brass shelves. The catalog is a sleeping clerk who mutters page numbers when treated politely.",
+      "exits": ["market", "ruins"],
+      "danger": 2,
+      "tags": ["books", "prophecy", "archives"]
+    },
+    "wildwood": {
+      "title": "Hushpine Wildwood",
+      "description": "Pale trees grow in uneven rings. Something has tied red thread between branches, making doorways where there were none before.",
+      "exits": ["crossroads", "river", "spire"],
+      "danger": 3,
+      "tags": ["forest", "thread", "doors"]
+    },
+    "river": {
+      "title": "The Moon-Black River",
+      "description": "A slow river reflects constellations that are missing from the sky. Flat stones form a path only when nobody looks directly at them.",
+      "exits": ["crossroads", "market", "wildwood", "spire"],
+      "danger": 2,
+      "tags": ["river", "secrets", "crossing"]
+    },
+    "ruins": {
+      "title": "Ash-Crowned Ruins",
+      "description": "A half-buried citadel smolders without heat. In the broken throne room, a silver door hums with a voice behind it.",
+      "exits": ["crossroads", "library", "spire"],
+      "danger": 4,
+      "tags": ["ruins", "door", "ash"]
+    },
+    "spire": {
+      "title": "The Needle Spire",
+      "description": "A tower as thin as a needle stitches cloud to earth. The stairs inside rearrange whenever someone speaks a secret.",
+      "exits": ["wildwood", "river", "ruins"],
+      "danger": 5,
+      "tags": ["tower", "truth", "finale"]
+    }
+  },
+  "npcs": {
+    "crossroads": {
+      "name": "Mara Vell",
+      "role": "a cartographer with a compass that points at regrets",
+      "temper": "wary",
+      "clue": "the silent bell was gagged by a vow, not a spell."
+    },
+    "market": {
+      "name": "Orren Brass",
+      "role": "a cheerful dealer in useful impossibilities",
+      "temper": "curious",
+      "clue": "the cheapest key in Brindlehook opens the most expensive door."
+    },
+    "library": {
+      "name": "Sister Vale",
+      "role": "the librarian who files prophecies by tone",
+      "temper": "precise",
+      "clue": "the Understack has a map filed under 'Songs That End Badly'."
+    },
+    "wildwood": {
+      "name": "Nim",
+      "role": "a lost scout pretending not to be lost",
+      "temper": "bold",
+      "clue": "the red thread marks paths remembered by something ancient."
+    },
+    "river": {
+      "name": "The Ferryman of Small Truths",
+      "role": "a masked boatman who accepts secrets as fare",
+      "temper": "patient",
+      "clue": "the river can ferry a secret out of a person, but not back in."
+    },
+    "ruins": {
+      "name": "Cinder-King Halvek",
+      "role": "a memory of royalty wearing cracked armor",
+      "temper": "proud",
+      "clue": "the silver door responds to names spoken without fear."
+    },
+    "spire": {
+      "name": "The Choir in the Wall",
+      "role": "many voices sharing one echo",
+      "temper": "hungry",
+      "clue": "the Choir cannot lie, but it can harmonize around the truth."
+    }
+  },
+  "enemies": [
+    {
+      "name": "thread-bitten bandit",
+      "hp": 9,
+      "attack": 3,
+      "reward": 4,
+      "tags": ["human", "thread"]
+    },
+    {
+      "name": "hollow courier",
+      "hp": 11,
+      "attack": 4,
+      "reward": 5,
+      "tags": ["undead", "message"]
+    },
+    {
+      "name": "glass-eyed sentinel",
+      "hp": 14,
+      "attack": 5,
+      "reward": 7,
+      "tags": ["construct", "watcher"]
+    },
+    {
+      "name": "ash revenant",
+      "hp": 18,
+      "attack": 6,
+      "reward": 10,
+      "tags": ["undead", "ash"]
+    }
+  ],
+  "loot": [
+    "mirror coin",
+    "candle of blue flame",
+    "rune-etched needle",
+    "weatherproof spell scrap",
+    "little iron bell",
+    "bottle of borrowed moonlight",
+    "map of tomorrow's alleys",
+    "ledger page that writes back",
+    "silver button from a vanished coat",
+    "lockpick carved from old rain"
+  ]
+}

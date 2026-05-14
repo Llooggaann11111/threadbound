@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Threadbound</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="play-surface" aria-label="Threadbound game">
+        <div class="scene-art" id="scene-art"></div>
+        <div class="scene-shadow"></div>
+        <div class="scene-grain"></div>
+
+        <header class="topbar">
+          <div class="brand-block">
+            <p id="ai-label">local-procedural</p>
+            <h1 id="app-title">Threadbound</h1>
+            <span id="tagline">A solo RPG about vows, memory, and roads that refuse to stay put.</span>
+          </div>
+          <button class="tool-toggle" id="drawer-toggle" aria-controls="control-drawer" aria-expanded="false">
+            Sheet
+          </button>
+        </header>
+
+        <section class="hero-hud" aria-label="Hero status">
+          <div class="hero-portrait" id="hero-portrait" aria-hidden="true"></div>
+          <div class="hero-copy">
+            <p class="eyebrow">Current Run</p>
+            <h2 id="hero-name-display">Wanderer</h2>
+            <p id="hero-origin-display">Preparing the road</p>
+            <div class="hp-meter" aria-label="Health">
+              <span id="hp-fill"></span>
+            </div>
+            <p id="hp-label" class="hp-label">HP 0 / 0</p>
+          </div>
+          <div class="stat-grid" aria-label="Hero stats">
+            <span><b id="level-value">1</b>Level</span>
+            <span><b id="guard-value">10</b>Guard</span>
+            <span><b id="omen-value">0</b>Omen</span>
+            <span><b id="gold-value">0</b>Gold</span>
+          </div>
+        </section>
+
+        <aside class="history-panel" aria-label="Recent story log">
+          <p class="panel-kicker">Recent Thread</p>
+          <section class="log" id="log" aria-live="polite"></section>
+        </aside>
+
+        <section class="story-sheet" aria-label="Scene and commands">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <p class="scene-kicker" id="scene-kicker">Loading</p>
+          <h2 id="scene-title">Loading</h2>
+          <p id="scene-desc"></p>
+          <div class="roll-banner" id="roll-banner" hidden></div>
+          <section class="scene-feed" id="scene-feed" aria-label="Latest result"></section>
+          <div class="action-board">
+            <section class="action-group" aria-label="Travel options">
+              <p class="mini-label">Travel</p>
+              <div class="exit-strip" id="exits" aria-label="Available exits"></div>
+            </section>
+            <section class="action-group" aria-label="Common actions">
+              <p class="mini-label">Actions</p>
+              <div class="quick-actions" aria-label="Quick actions">
+                <button data-command="look">Look</button>
+                <button data-command="talk">Parley</button>
+                <button data-command="rest">Short Rest</button>
+                <button data-command="inventory">Pack</button>
+                <button data-command="memory">Memory</button>
+                <button data-command="quests">Quests</button>
+                <button data-command="profile">Profile</button>
+              </div>
+            </section>
+          </div>
+          <form class="composer" id="command-form" aria-label="Command input">
+            <input id="command" autocomplete="off" placeholder="Declare an action, for example: inspect the red-thread door" />
+            <button id="send" type="submit">Send</button>
+          </form>
+        </section>
+      </section>
+
+      <aside class="control-drawer" id="control-drawer" aria-label="Run and integration tools">
+        <header class="drawer-header">
+          <div>
+            <p class="panel-kicker">Campaign Binder</p>
+            <h2>Run Organizer</h2>
+          </div>
+          <button id="drawer-close" class="drawer-close" aria-label="Close sheet">Close</button>
+        </header>
+
+        <nav class="drawer-tabs" aria-label="Binder sections">
+          <button class="is-active" data-panel-tab="sheet">Sheet</button>
+          <button data-panel-tab="character">Character</button>
+          <button data-panel-tab="run">Run</button>
+          <button data-panel-tab="map">Map</button>
+          <button data-panel-tab="tools">Tools</button>
+        </nav>
+
+        <section class="drawer-card new-run drawer-panel" data-panel="run" hidden>
+          <p class="panel-kicker">Run Setup</p>
+          <input id="hero-name" placeholder="Hero name" />
+          <select id="origin-select" aria-label="Origin"></select>
+          <div class="drawer-actions">
+            <button id="new-game">New Run</button>
+            <button id="save-game">Save</button>
+            <button id="load-game">Load</button>
+          </div>
+        </section>
+
+        <section class="drawer-card character-lab drawer-panel" data-panel="character" hidden>
+          <p class="panel-kicker">AI Character Lab</p>
+          <div class="character-actions">
+            <button id="random-character">Generate Character</button>
+            <button id="start-character" disabled>Start Profile</button>
+          </div>
+          <div class="custom-grid">
+            <input id="custom-name" placeholder="Custom name" />
+            <select id="custom-origin-select" aria-label="Custom origin"></select>
+            <input id="custom-pronouns" placeholder="Pronouns, like they/them" />
+            <select id="custom-stat-select" aria-label="Focus stat">
+              <option value="courage">Courage</option>
+              <option value="wit">Wit</option>
+              <option value="grace">Grace</option>
+              <option value="focus">Focus</option>
+            </select>
+          </div>
+          <textarea id="custom-vow" rows="2" placeholder="Vow, goal, or promise"></textarea>
+          <textarea id="custom-look" rows="2" placeholder="Signature look or visual style"></textarea>
+          <button id="build-custom">Build Custom Profile</button>
+          <div id="character-preview" class="character-preview">
+            <p>Generate a profile or build your own custom hero.</p>
+          </div>
+        </section>
+
+        <section class="drawer-card adventurer-sheet drawer-panel" data-panel="sheet">
+          <p class="panel-kicker">Adventurer Sheet</p>
+          <div class="sheet-id">
+            <strong id="sheet-name">Wanderer</strong>
+            <span id="sheet-origin">Lantern Knight</span>
+          </div>
+          <div class="sheet-meta">
+            <span id="sheet-level">Level 1</span>
+            <span id="sheet-guard">Guard 10</span>
+            <span id="sheet-passive">Sense 10</span>
+          </div>
+          <div class="ability-grid" id="ability-grid" aria-label="Ability scores"></div>
+          <div class="dice-tray" id="dice-tray">
+            <p class="panel-kicker">D20 Tray</p>
+            <p>No roll yet. Try a risky action or Parley.</p>
+          </div>
+          <div class="sheet-columns">
+            <section>
+              <h3>Pack</h3>
+              <ul id="sheet-pack"></ul>
+            </section>
+            <section>
+              <h3>Quests</h3>
+              <ul id="sheet-quests"></ul>
+            </section>
+          </div>
+        </section>
+
+        <section class="drawer-card route-card drawer-panel" data-panel="map" hidden>
+          <p class="panel-kicker">Road Map</p>
+          <div class="route-map" id="route-map"></div>
+        </section>
+
+        <section class="drawer-card forge-panel drawer-panel" data-panel="tools" hidden>
+          <p class="panel-kicker">Forge Bot</p>
+          <div class="tool-row">
+            <button id="forge-inspect">Inspect</button>
+            <button id="forge-diff">Preview Fixes</button>
+            <button id="forge-fix">Apply Safe Fixes</button>
+          </div>
+          <div id="forge-report" class="report"></div>
+        </section>
+
+        <section class="drawer-card openclaw-panel drawer-panel" data-panel="tools" hidden>
+          <p class="panel-kicker">OpenClaw AI</p>
+          <div class="tool-row two">
+            <button id="openclaw-status">Status</button>
+            <button id="openclaw-help">Help</button>
+          </div>
+          <div id="openclaw-report" class="report"></div>
+        </section>
+      </aside>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
